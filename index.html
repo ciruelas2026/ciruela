@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ciruela</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ciruela">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="puerta" hidden>
+  <img src="icono-192.png" width="84" height="84" alt="">
+  <h1>Ciruela</h1>
+
+  <form id="crear" hidden>
+    <p>Crea la clave que protege los datos. Nadie más la conoce y no se puede recuperar: guárdala en tus contraseñas.</p>
+    <input type="text" name="usuario" autocomplete="username" value="ciruela" hidden>
+    <label>Clave nueva, 12 caracteres o más<input id="n1" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Repite la clave<input id="n2" type="password" autocomplete="new-password" minlength="12" required></label>
+    <button>Crear clave</button>
+  </form>
+
+  <section id="codigo" hidden>
+    <p><b>Clave creada.</b> Copia este código y pégalo en el chat con Claude. No contiene tu clave.</p>
+    <textarea id="cod" readonly rows="6" aria-label="Código de activación"></textarea>
+    <button type="button" id="copiar">Copiar código</button>
+    <p class="menor">Cuando Claude confirme, cierra y vuelve a abrir esta página.</p>
+  </section>
+
+  <form id="entrar" hidden>
+    <input type="text" name="usuario" autocomplete="username" value="ciruela" hidden>
+    <label>Clave<input id="c1" type="password" autocomplete="current-password" required></label>
+    <label class="linea"><input id="rec" type="checkbox" checked> No volver a pedirla en este equipo</label>
+    <button>Abrir</button>
+  </form>
+
+  <p id="aviso" role="status"></p>
+</main>
+<div id="dash-root" hidden></div>
+<footer id="pie" hidden><span id="fecha"></span><button type="button" id="bloquear">Bloquear</button></footer>
+<script src="d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
